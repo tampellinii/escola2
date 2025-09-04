@@ -1,0 +1,127 @@
+/* === Variáveis de tema === */
+:root{
+  --bg: #ffffff;
+  --text: #1b1b1b;
+  --muted: #5a5a5a;
+  --primary: #2d7fb8;
+  --accent:  #e69f00;
+  --ok:      #009e73;
+  --warn:    #cc79a7;
+  --danger:  #d55e00;
+  --border:  #d7d7d7;
+  --focus:   #6a5acd;
+  --table-zebra: #f6f7f9;
+  --table-hover: #eef5ff;
+  --radius: 14px;
+  --space: 12px;
+  --font: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+[data-contraste="alto"]{
+  --bg: #000;
+  --text: #fff;
+  --muted: #e0e0e0;
+  --primary: #00ffff;
+  --accent:  #ffff00;
+  --ok:      #00ff00;
+  --warn:    #ff00ff;
+  --danger:  #ff7f50;
+  --border:  #888;
+  --table-zebra: #111;
+  --table-hover: #1a1a1a;
+  --focus: #00ffff;
+}
+
+/* === Estrutura === */
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  line-height:1.5;
+}
+
+/* === Acessibilidade === */
+.skip-link{
+  position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  position:static;width:auto;height:auto;padding:8px 12px;background:var(--accent);color:#000;
+}
+
+/* === Cabeçalho === */
+header{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter:saturate(1.1) blur(8px);
+  background:color-mix(in srgb, var(--bg) 85%, transparent);
+  border-bottom:1px solid var(--border);
+}
+.wrap{max-width:1200px;margin:0 auto;padding:18px}
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
+.title{font-size:clamp(18px,2.8vw,28px);font-weight:800;letter-spacing:.2px}
+
+/* === Botões e controles === */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn,button,input[type="file"]::file-selector-button{
+  border:1px solid var(--border);background:var(--bg);color:var(--text);
+  padding:8px 12px;border-radius:var(--radius);cursor:pointer;
+}
+.btn[aria-pressed="true"], .btn.primary{background:var(--primary);color:#fff;border-color:color-mix(in srgb, var(--primary), #000 20%)}
+.btn:focus-visible, .input:focus-visible, select:focus-visible{
+  outline:3px solid var(--focus); outline-offset:2px;
+}
+.toggle{display:inline-flex;align-items:center;gap:6px}
+.toggle input{accent-color:var(--primary)}
+
+/* === Layout principal === */
+main{max-width:1200px;margin:18px auto;padding:0 18px;display:grid;gap:18px}
+section{border:1px solid var(--border);border-radius:var(--radius);padding:18px;background:color-mix(in srgb, var(--bg) 98%, #fff 2%)}
+section h2{margin-top:0;font-size:1.25rem}
+
+/* === Grid responsiva === */
+.grid{display:grid;gap:18px}
+@media (min-width: 980px){
+  .grid.cols-2{grid-template-columns: 1fr 1fr}
+  .grid.cols-3{grid-template-columns: 1.2fr 1fr 1fr}
+}
+
+/* === Cartões === */
+.card{border:1px dashed var(--border);border-radius:var(--radius);padding:12px}
+.label{font-weight:600}
+.muted{color:var(--muted)}
+
+/* === Amostras com padrões === */
+.swatch{position:relative;min-height:64px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;padding:8px}
+.swatch[data-pattern="listras"]{background-image:repeating-linear-gradient(45deg, #0000 0 10px, #0002 10px 20px)}
+.swatch[data-pattern="pontos"]{background-image:radial-gradient(#0003 1px, #0000 1px);background-size:8px 8px}
+.swatch[data-pattern="xadrez"]{background-image:linear-gradient(45deg,#0001 25%,#0000 25%,#0000 75%,#0001 75%,#0001),linear-gradient(45deg,#0001 25%,#0000 25%,#0000 75%,#0001 75%,#0001);background-position:0 0,4px 4px;background-size:8px 8px}
+
+/* === Tabelas === */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius)}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
+thead th{
+  position:sticky;top:0;background:var(--bg);
+  border-bottom:2px solid var(--border);text-align:left;padding:10px;font-weight:700
+}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--border)}
+tbody tr:nth-child(even){background:var(--table-zebra)}
+tbody tr:hover{background:var(--table-hover)}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+th[aria-sort="ascending"] .arrow::after{content:"▲"}
+th[aria-sort="descending"] .arrow::after{content:"▼"}
+
+/* === Dicas === */
+.hint{font-size:.9rem}
+
+/* === Área de simulação === */
+.sim-area{border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.preview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chip{border:1px solid var(--border);border-radius:999px;padding:10px 12px;text-align:center;font-weight:700}
+
+/* === Fonte dislexia === */
+[data-fonte="dys"]{letter-spacing: 0.04em; word-spacing: 0.08em;}
+
+/* === Rodapé === */
+footer{padding:28px 18px;color:var(--muted);text-align:center}

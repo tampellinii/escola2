@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acessibilidade: Daltonismo + Planilhas</title>
+  <!-- Importa o CSS externo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-contraste="normal" data-fonte="normal">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+  <header role="banner">
+    <div class="wrap toolbar" aria-label="Barra de ferramentas">
+      <div class="title">Acessibilidade para Daltonismo + Planilhas</div>
+      <div class="controls" role="group" aria-label="Preferências de exibição">
+        <label class="toggle" title="Ativar alto contraste">
+          <input id="chkContraste" type="checkbox" aria-pressed="false" />
+          Alto contraste
+        </label>
+        <label class="toggle" title="Fonte com espaçamento ampliado (amigável para dislexia)">
+          <input id="chkFonte" type="checkbox" aria-pressed="false" />
+          Fonte amigável
+        </label>
+        <button id="btnAumentar" class="btn" title="Aumentar texto (Ctrl + '+')">A+</button>
+        <button id="btnDiminuir" class="btn" title="Diminuir texto (Ctrl + '-')">A−</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section aria-labelledby="sec-intro">
+      <h2 id="sec-intro">Objetivo</h2>
+      <p>
+        Este site demonstra como <strong>unir programação, design e análise de dados</strong> para criar
+        recursos acessíveis e <strong>inclusivos para pessoas com daltonismo</strong> (protanopia, deuteranopia e tritanopia) e outras necessidades.
+        Você pode testar paletas com <em>padrões</em>, conferir <em>contraste</em> conforme a WCAG, e
+        <em>organizar/formatar planilhas</em> (CSV) de forma acessível.
+      </p>
+      <p class="hint">Dica: todos os controles funcionam por teclado. Use <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> para navegar e <kbd>Enter</kbd>/<kbd>Barra de espaço</kbd> para ativar.</p>
+    </section>
+
+    <section aria-labelledby="sec-cores" class="grid cols-2">
+      <div>
+        <h2 id="sec-cores">Cores seguras + padrões</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="label">Amostras com padrões (não dependem só da cor)</div>
+            <div class="grid cols-3" style="margin-top:10px">
+              <div class="swatch" id="sw1" data-pattern="listras" aria-label="Amostra 1">Título</div>
+              <div class="swatch" id="sw2" data-pattern="pontos" aria-label="Amostra 2">Dado A</div>
+              <div class="swatch" id="sw3" data-pattern="xadrez" aria-label="Amostra 3">Dado B</div>
+            </div>
+            <p class="muted" style="margin-top:8px">As amostras usam <em>padrões</em> (listras/pontos/xadrez) para distinguir categorias mesmo quando as cores parecem iguais.</p>
+          </div>
+
+          <div class="card">
+            <div class="label">Construa sua paleta</div>
+            <div class="grid cols-3" style="align-items:end">
+              <div>
+                <label class="label" for="fg">Cor do texto</label>
+                <input id="fg" type="color" value="#1b1b1b" aria-describedby="fgd" />
+                <div id="fgd" class="muted">Escolha a cor do texto</div>
+              </div>
+              <div>
+                <label class="label" for="bg">Cor do fundo</label>
+                <input id="bg" type="color" value="#ffffff" aria-describedby="bgd" />
+                <div id="bgd" class="muted">Escolha a cor do fundo</div>
+              </div>
+              <div>
+                <button id="btnAplicar" class="btn primary">Aplicar + Testar contraste</button>
+              </div>
+            </div>
+            <div id="resultadoWCAG" class="card" role="status" aria-live="polite" style="margin-top:10px">Contraste: —</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="sec-simulacao">Simulação de Daltonismo</h2>
+        <p class="muted">Pré-visualize como chips de interface podem ser percebidos por diferentes tipos de daltonismo.</p>
+        <div class="grid" style="gap:10px">
+          <label class="toggle"><input type="radio" name="sim" value="normal" checked> Visão normal</label>
+          <label class="toggle"><input type="radio" name="sim" value="protanopia"> Protanopia</label>
+          <label class="toggle"><input type="radio" name="sim" value="deuteranopia"> Deuteranopia</label>
+          <label class="toggle"><input type="radio" name="sim" value="tritanopia"> Tritanopia</label>
+        </div>
+        <div class="sim-area" id="simArea" aria-live="polite">
+          <div class="preview" id="preview">
+            <div class="chip" style="background:var(--primary);color:#fff">Primária</div>
+            <div class="chip" style="background:var(--accent);color:#000">Acento</div>
+            <div class="chip" style="background:var(--ok);color:#000">OK</div>
+            <div class="chip" style="background:var(--warn);color:#000">Aviso</div>
+          </div>
+        </div>
+        <!-- Filtros de matriz de cor em SVG (aproximações) -->
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="prot">
+            <feColorMatrix type="matrix" values="
+              0.56667 0.43333 0       0 0
+              0.55833 0.44167 0       0 0
+              0       0.24167 0.75833 0 0
+              0       0       0       1 0"/>
+          </filter>
+          <filter id="deut">
+            <feColorMatrix type="matrix" values="
+              0.625 0.375 0     0 0
+              0.7   0.3   0     0 0
+              0     0.3   0.7   0 0
+              0     0     0     1 0"/>
+          </filter>
+          <filter id="trit">
+            <feColorMatrix type="matrix" values="
+              0.95  0.05  0     0 0
+              0     0.433 0.567 0 0
+              0     0.475 0.525 0 0
+              0     0     0     1 0"/>
+          </filter>
+        </svg>
+      </div>
+    </section>
+
+    <section aria-labelledby="sec-planilhas">
+      <h2 id="sec-planilhas">Organizar e formatar planilhas (CSV)</h2>
+      <p>Carregue um arquivo <strong>.csv</strong> para exibir como tabela acessível, com cabeçalho fixo, ordenação por coluna e exportação.</p>
+      <div class="grid" style="gap:10px;align-items:end">
+        <div>
+          <label class="label" for="csvInput">Selecionar CSV</label><br/>
+          <input id="csvInput" type="file" accept=".csv,text/csv" aria-describedby="csvHint" />
+          <div id="csvHint" class="muted">Separador vírgula. Campos com vírgula devem estar entre aspas.</div>
+        </div>
+        <div>
+          <label class="label" for="search">Filtrar linhas</label><br/>
+          <input id="search" class="input" type="search" placeholder="Digite para filtrar (ignora maiúsc./minúsc.)" />
+        </div>
+        <div>
+          <button id="btnExport" class="btn" disabled>Exportar CSV formatado</button>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px" aria-live="polite">
+        <table id="tbl" role="table" aria-label="Tabela de dados importados">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Acessibilidade da tabela:
+        <ul>
+          <li>Uso de <code>scope="col"</code> nos cabeçalhos;</li>
+          <li>Estado de ordenação com <code>aria-sort</code>;</li>
+          <li>Linhas zebradas e realce no foco/hover;</li>
+          <li>Navegação por teclado total.</li>
+        </ul>
+      </p>
+    </section>
+
+    <section aria-labelledby="sec-atalhos">
+      <h2 id="sec-atalhos">Atalhos de teclado</h2>
+      <ul>
+        <li><kbd>Alt</kbd> + <kbd>H</kbd>: alternar alto contraste</li>
+        <li><kbd>Alt</kbd> + <kbd>F</kbd>: alternar fonte amigável</li>
+        <li><kbd>Alt</kbd> + <kbd>=</kbd>: aumentar tamanho do texto</li>
+        <li><kbd>Alt</kbd> + <kbd>-</kbd>: diminuir tamanho do texto</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    Feito com HTML, CSS e JavaScript puro — focado em acessibilidade, contraste e organização de dados.
+  </footer>
+
+  <script>
+    /* === Todo o seu JavaScript original aqui === */
+  </script>
+</body>
+</html>
